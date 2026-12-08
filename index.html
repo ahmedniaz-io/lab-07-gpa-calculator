@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 7 | Student GPA Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Student GPA &amp; Credit Calculator</h1>
+      <p>Interactive JavaScript academic GPA tracker with live credit &amp; grade point calculation</p>
+    </header>
+
+    <section class="stats-grid" aria-label="GPA Summary">
+      <div class="stat-card">
+        <span>Calculated GPA</span>
+        <strong id="gpaValue" class="gpa-highlight">0.00</strong>
+      </div>
+      <div class="stat-card">
+        <span>Total Credit Hours</span>
+        <strong id="totalCredits">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Courses Added</span>
+        <strong id="totalCourses">0</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Add Course</h2>
+      <div id="errorBox" class="error-box"></div>
+
+      <form id="courseForm" class="course-form">
+        <div class="field">
+          <label for="courseName">Course Title</label>
+          <input id="courseName" type="text" placeholder="e.g. Web Technologies">
+        </div>
+
+        <div class="field">
+          <label for="creditHours">Credit Hours</label>
+          <input id="creditHours" type="number" min="1" max="6" value="3">
+        </div>
+
+        <div class="field">
+          <label for="gradeSelect">Grade</label>
+          <select id="gradeSelect">
+            <option value="4.00">A / A+ (4.00)</option>
+            <option value="3.70">A- (3.70)</option>
+            <option value="3.30">B+ (3.30)</option>
+            <option value="3.00">B (3.00)</option>
+            <option value="2.70">B- (2.70)</option>
+            <option value="2.30">C+ (2.30)</option>
+            <option value="2.00">C (2.00)</option>
+            <option value="1.00">D (1.00)</option>
+            <option value="0.00">F (0.00)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">+ Add Course</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Course Breakdown</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Course</th>
+              <th>Credits</th>
+              <th>Grade Point</th>
+              <th>Quality Points</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="courseBody">
+            <tr>
+              <td colspan="6" style="text-align:center; color:#94a3b8;">No courses added yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="toolbar-footer">
+        <button type="button" id="resetBtn" class="btn btn-danger">Reset All</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
